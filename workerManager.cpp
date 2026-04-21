@@ -1,0 +1,237 @@
+#include "workerManager.h"
+
+workerManager::workerManager() {
+	// 情况一：若文件不存在
+	std::ifstream ifs;
+	ifs.open(FILENAME, std::ios::in);		// 读文件
+
+	if (!ifs.is_open())
+	{
+		std::cout << "文件不存在" << std::endl;
+		// 初始化属性
+		// 初始化记录人数
+		this->m_EmpNum = 0;
+		// 初始化数组指针
+		this->m_EmpArray = NULL;
+		// 初始化文件是否为空
+		this->m_FileIsempty = true;
+
+		ifs.close();
+
+		return;
+	}
+	
+	// 情况二：若文件存在但内容为空
+	char ch;
+	ifs >> ch;
+	if(ifs.eof()){
+		// 文件为空
+		std::cout << "文件为空！" << std::endl;
+		// 初始化记录人数
+		this->m_EmpNum = 0;
+		// 初始化数组指针
+		this->m_EmpArray = NULL;
+		// 初始化文件是否为空
+		this->m_FileIsempty = true;
+
+		ifs.close();
+
+		return;
+	}
+
+	// 情况三：文件存在且文件中有数据
+	int num = this->get_EmpNum();
+	std::cout << "职工的人数为：" << num << std::endl;
+	this->m_EmpNum = num;
+
+	// 开辟空间
+	this->m_EmpArray = new Worker*[this->m_EmpNum];
+	// 将文件中的数据存到数组中
+	this->init_Emp();
+	// 初始化文件不为空
+	this->m_FileIsempty = false;
+
+}
+
+// 展示菜单
+void workerManager::show_Menu() {
+	std::cout << "******************************************" << std::endl;
+	std::cout << "*********  欢迎使用职工管理系统  *********" << std::endl;
+	std::cout << "************  0.退出管理程序  ************" << std::endl;
+	std::cout << "************  1.增加职工信息  ************" << std::endl;
+	std::cout << "************  2.显示职工信息  ************" << std::endl;
+	std::cout << "************  3.删除职工信息  ************" << std::endl;
+	std::cout << "************  4.修改职工信息  ************" << std::endl;
+	std::cout << "************  5.查找职工信息  ************" << std::endl;
+	std::cout << "************  6.按照编号排序  ************" << std::endl;
+	std::cout << "************  7.清空所有文档  ************" << std::endl;
+	std::cout << std::endl;
+}
+
+// 退出系统
+void workerManager::ExitSystem() {
+	std::cout << "欢迎下次使用" << std::endl;
+	system("clear");
+	exit(0);
+}
+
+// 实现添加员工函数
+void workerManager::ADD_Emp() {
+	std::cout << "请输入添加职工数量：" << std::endl;
+	int addNum = 0;		// 保存用户输入员工的数量	
+	std::cin >> addNum;
+
+	if (addNum > 0) {
+		// 添加
+		// 计算新添加的空间大小
+		int newSize = this->m_EmpNum + addNum;		// 新空间人数 = 原来记录人数 + 新增人数
+
+		// 开辟新空间
+		Worker** newSpace = new Worker * [newSize];
+
+		// 判断原空间不为空的话，将原空间的内容放在新空间下
+		if (this->m_EmpArray != NULL) {
+			for (int i = 0; i < this->m_EmpNum; i++){
+				newSpace[i] = this->m_EmpArray[i];
+				}
+			}
+
+		// 建立临时worker变量，处理每一次循环要输入的那个员工的信息，循环来自用户当前次输入的新增员工人数
+		for (int i = 0; i < addNum; i++ ){	
+				Worker* worker = NULL;
+				int id;						// 临时记录员工编号
+				std::string name;			// 临时记录员工姓名
+				int dSelect;				// 临时记录员工职位
+
+				std::cout << "请输入第" << i + 1  << "个新员工的员工编号：";
+				std::cin >> id;
+				
+				std::cout << "请输入第" << i + 1 << "个新员工的员工姓名：";
+				std::cin >> name;
+
+				std::cout << "请输入第" << i + 1 << "个新员工的员工部门编号：" << std::endl;
+				std::cout << "1.普通员工" << std::endl;
+				std::cout << "2.经理" << std::endl;
+				std::cout << "3.老板" << std::endl;
+
+				// 通过选择判断此次添加的员工是什么职位
+				std::cin >> dSelect;
+				switch(dSelect) {
+					case 1:
+						worker = new Employee(id, name, 1);
+						break;
+					case 2:
+						worker = new Manager(id, name, 2);
+						break;
+					case 3:
+						worker = new Boss(id, name, 3);
+						break;
+					default:
+					std::cout << "您的输入有误！" << std::endl;
+				}			
+				
+				newSpace[this->m_EmpNum + i] = worker;
+			}
+
+			// 将数组最大值更新
+			this->m_EmpNum = newSize;
+
+			// 释放原有空间
+			delete[] this->m_EmpArray;
+
+			// 更新新空间的指向
+			this->m_EmpArray = newSpace;
+			
+			// 更新职工不为空标志
+			this->m_FileIsempty = false;
+
+			std::cout << "成功添加" << addNum << "名新员工的信息" << std::endl;
+			
+
+			// 调用保存函数
+			this->save();
+	}
+	else {
+		std::cout << "输入数据有误" << std::endl;
+	}
+}
+
+// 保存文件
+void workerManager::save() {
+	std::ofstream ofs;
+	ofs.open(FILENAME, std::ios::out); //用输出的方式打开文件	-- 写文件
+
+	// 将每个人的数据写到文件中
+	for (int i = 0; i < this->m_EmpNum; i++) {
+		ofs << this->m_EmpArray[i]->m_Id << " "
+			<< this->m_EmpArray[i]->m_Name << " "
+			<< this->m_EmpArray[i]->m_Deptid << std::endl;
+	}
+	
+	ofs.close();
+
+}
+
+// 统计文件中的人数
+	int workerManager::get_EmpNum(){
+		std::ifstream ifs;
+		ifs.open(FILENAME, std::ios::in);		// 打开文件
+
+		int id;
+		std::string name;
+		int dId;
+
+		int num = 0;
+		while (ifs >> id && ifs >> name && ifs >> dId)
+		{
+			// 统计人数变量
+			num++;
+		}
+		return num;
+	}
+
+	// 初始化员工
+	void workerManager::init_Emp(){
+		std::ifstream ifs;
+		ifs.open(FILENAME, std::ios::in);
+		
+		int id;
+		std::string name;
+		int dId;
+
+		int index = 0;
+		while (ifs >> id && ifs >> name && ifs >> dId){
+				Worker* worker = NULL;
+
+				if (dId == 1) {			// 普通职工
+					worker = new Employee(id, name, dId);
+				}else if (dId == 2) {	// 经理
+					worker = new Manager(id, name, dId);
+				}else if (dId == 3) {	// 老板
+					worker = new Boss(id, name, dId);
+				}
+				this->m_EmpArray[index] = worker;
+				index++;
+		}
+		// 关闭文件
+			ifs.close();
+	}
+
+	// 展示所有员工
+	void workerManager::show_Emp(){
+		if (this->m_FileIsempty) {
+			std::cout << "文件不存在或记录为空" << std::endl;
+		} else{
+			for (int i = 0; i < this->m_EmpNum; i++) {
+				// 利用多态调用窗口
+				this->m_EmpArray[i]->showInfo();
+			}
+		}
+	}
+
+
+workerManager::~workerManager() {
+	if (this->m_EmpArray != NULL) {
+		delete[] this->m_EmpArray;
+	}
+}
