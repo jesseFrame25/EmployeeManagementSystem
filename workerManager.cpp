@@ -229,6 +229,49 @@ void workerManager::save() {
 		}
 	}
 
+	// 删除员工
+	void workerManager::Del_Emp(){
+		if (m_FileIsempty){
+			std::cout << "文件不存在或记录为空！" << std::endl;
+		}else{
+			// 按照员工编号进行删除
+			std::cout << "请输入您想删除员工的员工编号：";
+			int id = 0;
+			std::cin >> id;
+
+			int index = IsExist(id);
+			if (index != -1) {			// 说明员工存在
+				for (int i = index; i < this->m_EmpNum - 1; i++){
+					// 数据前移
+					this->m_EmpArray[i] = this->m_EmpArray[i + 1];
+				}
+				this->m_EmpNum--;		// 更新数组中记录的人员个数
+				// 数据同步更新到文件中
+				this->save();
+				std::cout << "删除成功！" << std::endl;
+			}else{
+					std::cout << "删除失败，未找到该职工" << std::endl;
+			}
+		}
+		if (m_EmpNum == 0) {
+			this->m_FileIsempty = true;
+		}
+		
+	}
+
+	// 判断员工是否存在，若存在返回员工在数组中的所在位置，若不存在返回-1
+	int workerManager::IsExist(int id){
+		int index = -1;		// 保存员工是否存在的标志，若存在则储存下标，若不存在则储存-1
+
+		for (int i = 0; i < this->m_EmpNum; i++) {
+			if (this->m_EmpArray[i]->m_Id == id){
+				index = i;
+				break;
+			}
+		}
+		return index;
+	}
+
 
 workerManager::~workerManager() {
 	if (this->m_EmpArray != NULL) {

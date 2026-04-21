@@ -9,12 +9,7 @@
 #include "boss.h"
 
 // 暂停一下
-void pause(){
-	std::cout << "按任意键继续";
-	std::cin.ignore();
-	std::cin.get();		// 通过一个接收字符的动作，实现暂停片刻
-}
-
+void pause();
 
 int main() {
 
@@ -42,6 +37,8 @@ int main() {
 			pause();
 			break;
 		case 3:		// 删除职工
+			wm.Del_Emp();
+			pause();
 			break;
 		case 4:		// 修改职工
 			break;
@@ -61,4 +58,11 @@ int main() {
 
 
 	return 0;
+}
+
+// 暂停一下
+void pause(){
+	std::cout << "按任意键继续";
+	std::cin.ignore();
+	std::cin.get();		// 通过一个接收字符的动作，实现暂停片刻
 }

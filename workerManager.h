@@ -42,6 +42,12 @@ public:
 	// 展示所有员工
 	void show_Emp();
 
+	// 删除员工
+	void Del_Emp();
+
+	// 判断员工是否存在，若存在返回员工在数组中的所在位置，若不存在返回-1
+	int IsExist(int id);
+
     ~workerManager();
 
 };
