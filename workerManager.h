@@ -54,6 +54,9 @@ public:
 	// 判断新添加的员工编号是否重复，重复返回1，不重复返回零
 	int IdIsSame(int id);
 
+	// 查找职工
+	void Find_Emp();
+
     ~workerManager();
 
 };

@@ -345,6 +345,51 @@ void workerManager::save() {
 		return 0;
 	}
 
+	// 查找职工
+	void workerManager::Find_Emp(){
+		if (this->m_FileIsempty){
+			std::cout << "文件不存在或内容为空！" << std::endl;
+		}else {
+			// 可以通过“按照员工编号”或“按照员工姓名”两种方式查找
+			std::cout << "请输入查找方式：" << std::endl;
+			std::cout << "1、按照员工编号查找" << std::endl;
+			std::cout << "2、按照员工姓名查找" << std::endl;
+			int select = 0;
+		again:
+			std::cin >> select;
+
+			if (select == 1){			// 按照编号查
+				int id;
+				std::cout << "请输入您想查找的员工编号：";
+				std::cin >> id;
+				for (int i = 0; i < this->m_EmpNum; i++){
+					if (this->m_EmpArray[i]->m_Id == id) {
+						std::cout << "成功找到编号为" << id << "的员工！！！" << std::endl;
+						this->m_EmpArray[i]->showInfo();
+						break;		// 编号不允许重复，所以找到唯一后可以break退出循环
+					}else{
+						std::cout << "没有找到该员工" << std::endl;
+					}
+				}
+
+			}else if(select == 2) {		// 按照姓名查
+				std::string name;
+				std::cout << "请输入您想查找的员工姓名" << std::endl;
+				std::cin >> name;
+				for (int i = 0; i < this->m_EmpNum; i++) {
+					if (this->m_EmpArray[i]->m_Name == name) {
+						std::cout << "成功找到姓名为" << name << "的员工！！！" << std::endl;
+						this->m_EmpArray[i]->showInfo();
+					}else{
+						std::cout << "没有找到该员工" << std::endl;
+					}
+				}
+			}else {
+				std::cout << "您的输入有误，请重新尝试：";
+				goto again;
+			}
+		}
+	}
 
 workerManager::~workerManager() {
 	if (this->m_EmpArray != NULL) {
