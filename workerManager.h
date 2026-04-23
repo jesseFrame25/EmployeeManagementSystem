@@ -48,6 +48,9 @@ public:
 	// 判断员工是否存在，若存在返回员工在数组中的所在位置，若不存在返回-1
 	int IsExist(int id);
 
+	// 修改职工
+	void Mod_Emp();
+
     ~workerManager();
 
 };

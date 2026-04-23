@@ -272,6 +272,64 @@ void workerManager::save() {
 		return index;
 	}
 
+	// 修改职工
+	void workerManager::Mod_Emp(){
+		if (this->m_FileIsempty){
+			std::cout << "文件不存在或记录为空！" << std::endl;
+		}else{
+			std::cout << "请输入要修改的职工的员工编号" << std::endl;
+			int id;
+			std::cin >> id;
+
+			int ret = this->IsExist(id);		// 判断员工是否存在，不存在返回-1，存在返回下标
+			if (ret != -1) {					
+				// 找到查找到此编号的员工
+				delete this->m_EmpArray[ret];
+				
+				// 录入新的信息
+				int newId = 0;
+				std::string name = "";
+				int dSelect = 0;
+
+				std::cout << "查找到员工编号为" << id << "的员工，请输入新的员工编号：";
+				std::cin >> newId;
+				std::cout << "请输入新的姓名：";
+				std::cin >> name;
+				std::cout << "请输入新的岗位：" << std::endl;
+				std::cout << "1.普通员工" << std::endl;
+				std::cout << "2.经理" << std::endl;
+				std::cout << "3.老板" << std::endl;
+
+				std::cin >> dSelect;
+
+				Worker* worker = NULL;
+				switch(dSelect) {
+					case 1:
+						worker = new Employee(newId, name, 1);
+						break;
+					case 2:
+						worker = new Manager(newId, name, 2);
+						break;
+					case 3:
+						worker = new Boss(newId, name, 3);
+						break;
+					default:
+					std::cout << "您的输入有误！" << std::endl;
+				}	
+				// 更新数据到数组中
+				this->m_EmpArray[ret] = worker;
+				std::cout << "修改成功"	<< std::endl;
+
+				// 保存文件
+				this->save();
+			}else{
+				std::cout << "修改失败，未找到该员工" << std::endl;
+			}
+		}
+	}
+
+	
+
 
 workerManager::~workerManager() {
 	if (this->m_EmpArray != NULL) {

@@ -41,6 +41,8 @@ int main() {
 			pause();
 			break;
 		case 4:		// 修改职工
+			wm.Mod_Emp();
+			pause();
 			break;
 		case 5:		// 查找职工
 			break;

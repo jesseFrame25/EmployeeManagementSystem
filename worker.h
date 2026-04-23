@@ -17,4 +17,6 @@ public:
 	std::string m_Name;
 	// 部门编号
 	int m_Deptid;
+
+	virtual ~Worker(){};
 };
