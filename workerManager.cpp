@@ -103,8 +103,10 @@ void workerManager::ADD_Emp() {
 				std::string name;			// 临时记录员工姓名
 				int dSelect;				// 临时记录员工职位
 
-				std::cout << "请输入第" << i + 1  << "个新员工的员工编号：";
-				std::cin >> id;
+				do{
+					std::cout << "请输入第" << i + 1  << "个新员工的员工编号：";
+					std::cin >> id;
+				}while(this->IdIsSame(id));
 				
 				std::cout << "请输入第" << i + 1 << "个新员工的员工姓名：";
 				std::cin >> name;
@@ -291,8 +293,12 @@ void workerManager::save() {
 				std::string name = "";
 				int dSelect = 0;
 
+			again:
 				std::cout << "查找到员工编号为" << id << "的员工，请输入新的员工编号：";
 				std::cin >> newId;
+				if (this->IdIsSame(newId)){
+					goto again;
+				}
 				std::cout << "请输入新的姓名：";
 				std::cin >> name;
 				std::cout << "请输入新的岗位：" << std::endl;
@@ -328,7 +334,16 @@ void workerManager::save() {
 		}
 	}
 
-	
+	// 判断新添加的员工编号是否重复，重复返回1，不重复返回零
+	int workerManager::IdIsSame(int id){
+		for (int i = 0; i < this->m_EmpNum; i++){
+			if (this->m_EmpArray[i]->m_Id == id){
+				std::cout << "您输入的员工编号重复，请核对后重新输入！" << std::endl;
+				return 1;
+			}
+		}
+		return 0;
+	}
 
 
 workerManager::~workerManager() {

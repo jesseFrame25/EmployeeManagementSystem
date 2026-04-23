@@ -51,6 +51,9 @@ public:
 	// 修改职工
 	void Mod_Emp();
 
+	// 判断新添加的员工编号是否重复，重复返回1，不重复返回零
+	int IdIsSame(int id);
+
     ~workerManager();
 
 };
