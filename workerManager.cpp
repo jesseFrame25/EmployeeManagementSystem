@@ -427,7 +427,32 @@ void workerManager::save() {
 		}
 	}
 
-	
+	// 清空文件
+	void workerManager::Clean_File(){
+		std::cout << "确认清空数据吗？" << std::endl;
+		std::cout << "1、确认清空" << std::endl;
+		std::cout << "2、我再想想" << std::endl;
+		int select = 0;
+		std::cin >> select;
+
+		if (select == 1) {		// 清空
+			std::ofstream ofs(FILENAME, std::ios::trunc);		// 删除文件后重新创建
+			ofs.close();
+
+			if (this->m_EmpArray != NULL) {
+				// 删除堆区的每个职工对象
+				for (int i = 0; i < this->m_EmpNum; i++) {
+					delete this->m_EmpArray[i];
+				}
+				// 删除堆区数组指针
+				delete[] this->m_EmpArray;
+				this->m_EmpArray = NULL;
+				this->m_EmpNum = 0;
+				this->m_FileIsempty = true;
+			}
+			std::cout << "清空成功" << std::endl;
+		}
+	}
 
 workerManager::~workerManager() {
 	if (this->m_EmpArray != NULL) {
@@ -435,5 +460,7 @@ workerManager::~workerManager() {
 			delete this->m_EmpArray[i];
 		}
 		delete[] this->m_EmpArray;
+		this->m_EmpArray = NULL;
+		this->m_EmpNum = 0;
 	}
 }

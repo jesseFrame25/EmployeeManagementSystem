@@ -53,6 +53,8 @@ int main() {
 			pause();
 			break;
 		case 7:		// 清空文档
+			wm.Clean_File();
+			pause();
 			break;
 		default:
 			system("clear");

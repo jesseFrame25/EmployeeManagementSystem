@@ -60,6 +60,9 @@ public:
 	// 排序职工
 	void Sort_emp();
 
+	// 清空文件
+	void Clean_File();
+
     ~workerManager();
 
 };
