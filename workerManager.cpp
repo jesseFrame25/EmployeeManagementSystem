@@ -391,6 +391,42 @@ void workerManager::save() {
 		}
 	}
 
+	// 排序职工
+	void workerManager::Sort_emp(){
+		if(this->m_FileIsempty){
+			std::cout << "文件不存在或记录为空！" << std::endl;
+		}else {
+			std::cout << "请选择排序方式：" << std::endl;
+			std::cout << "1、按职工号进行升序" << std::endl;
+			std::cout << "2、按职工号进行降序" << std::endl;
+
+			int select = 0;
+			std::cin >> select;
+
+			for (int i = 0; i < this->m_EmpNum; i++) {
+				int minOrMax = i;
+				for (int j = i + 1; j < m_EmpNum; j++) {
+					if (select == 1){			// 升序
+						if (m_EmpArray[minOrMax]->m_Id > m_EmpArray[j]->m_Id) {
+							minOrMax = j;
+						}
+					}else {						// 降序
+						if (m_EmpArray[minOrMax]->m_Id < m_EmpArray[j]->m_Id) {
+							minOrMax = j;
+						}
+					}
+				}
+				if (i != minOrMax) {
+					Worker* temp = m_EmpArray[i];
+					m_EmpArray[i] = m_EmpArray[minOrMax];
+					m_EmpArray[minOrMax] = temp;
+				}
+			}
+			std::cout << "排序成功" << std::endl;
+			this->save();
+		}
+	}
+
 workerManager::~workerManager() {
 	if (this->m_EmpArray != NULL) {
 		delete[] this->m_EmpArray;
