@@ -427,8 +427,13 @@ void workerManager::save() {
 		}
 	}
 
+	
+
 workerManager::~workerManager() {
 	if (this->m_EmpArray != NULL) {
+		for (int i = 0; i < this->m_EmpNum; i++) {
+			delete this->m_EmpArray[i];
+		}
 		delete[] this->m_EmpArray;
 	}
 }
